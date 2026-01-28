@@ -3,25 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Post & Comment Management</title>
     <script src="main.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+        table, th, td { border: 1px solid black; padding: 10px; }
+        th { background-color: #f2f2f2; }
+        input[type="text"] { padding: 8px; margin: 5px; }
+        input[type="submit"], button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+        #comments-section { margin-top: 30px; border: 2px solid blue; padding: 15px; }
+    </style>
 </head>
 <body>
+    <h1>Quản lý Posts và Comments</h1>
     <div>
+        <h2>Thêm/Sửa Post</h2>
+        <div>
+            <label>ID (để trống để tự động tăng):</label>
+            <input type="text" id="id_txt" placeholder="để trống"/>
+        </div>
+        <div>
+            <label>Title:</label>
+            <input type="text" id="title_txt"/>
+        </div>
+        <div>
+            <label>Views:</label>
+            <input type="text" id="view_txt"/>
+        </div>
+        <input type="submit" value="Lưu" onclick="Save()"/>
+    </div>
+
+    <div>
+        <h2>Danh sách Posts</h2>
         <table>
             <thead>
-
+                <tr>
+                    <th>ID</th>
+                    <th>Title (gạch ngang = xoá mềm)</th>
+                    <th>Views</th>
+                    <th>Hành động</th>
+                </tr>
             </thead>
             <tbody id="table-body">
-
             </tbody>
         </table>
-    </div> 
-    <div>
-        <input type="text" id="id_txt"/>
-        <input type="text" id="title_txt"/>
-        <input type="text" id="view_txt"/>
-        <input type="submit" value="submit" onclick="Save()"/>
-    </div>   
+    </div>
+
+    <div id="comments-section"></div>
 </body>
 </html>
